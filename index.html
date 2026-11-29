@@ -589,64 +589,64 @@ V.asso=()=>rounds('Qui va avec quoi ?',(st,ans)=>{const[a,b,m]=ASSOD(),opts=shu
   st.querySelectorAll('.choice').forEach(x=>x.onclick=()=>ans(x.dataset.v===b,x,'Oui ! '+m))});
 
 /* ---------- devine l'animal ---------- */
-const ANIMALS=`🐶|le chien|mam|maison|tout|m|de toutes les couleurs|ouaf ouaf|Je remue la queue quand je suis content.|On dit que je suis le meilleur ami de l’homme.|1
-🐱|le chat|mam|maison|viande|m|de toutes les couleurs|miaou|J’adore attraper les souris.|Je ronronne quand on me caresse.|1
+const ANIMALS=`🐶|le chien|mam|maison|croquettes|var|de toutes les couleurs|ouaf ouaf|Je remue la queue quand je suis content.|On dit que je suis le meilleur ami de l’homme.|1
+🐱|le chat|mam|maison|croquettes|bras|de toutes les couleurs|miaou|J’adore attraper les souris.|Je ronronne quand on me caresse.|1
 🐮|la vache|mam|ferme|herbe|xl|noir et blanc, ou marron|meuh|Je donne du lait.|J’ai des taches et je mâchonne toute la journée.|1
 🐷|le cochon|mam|ferme|tout|md|rose|groin groin|J’ai une queue en tire-bouchon.|J’adore me rouler dans la boue.|1
-🐔|la poule|ois|ferme|graines|s|roux, blanc ou noir|cot cot codet|Je ponds des œufs.|Je picore des graines par terre.|1
-🐓|le coq|ois|ferme|graines|s|rouge, orange et noir|cocorico|Je chante très tôt le matin pour réveiller tout le monde.|J’ai une crête rouge sur la tête.|1
-🐥|le poussin|ois|ferme|graines|xs|jaune|piou piou|Je viens de sortir de mon œuf.|Ma maman est une poule.|1
+🐔|la poule|ois|ferme|graines|bras|roux, blanc ou noir|cot cot codet|Je ponds des œufs.|Je dors dans un poulailler.|1
+🐓|le coq|ois|ferme|graines|bras|rouge, orange et noir|cocorico|Je chante très tôt le matin pour réveiller tout le monde.|J’ai une crête rouge sur la tête.|1
+🐥|le poussin|ois|ferme|graines|s|jaune|piou piou|Je viens de sortir de mon œuf.|Ma maman est une poule.|1
 🐴|le cheval|mam|ferme|herbe|xl|marron, noir ou blanc|hiiii|On peut monter sur mon dos.|Je galope très vite et j’ai une crinière.|1
-🫏|l’âne|mam|ferme|herbe|l|gris|hi-han|J’ai de très grandes oreilles.|Je ressemble à un petit cheval.|1
+🫏|l’âne|mam|ferme|herbe|xl|gris|hi-han|J’ai de très grandes oreilles.|Je ressemble à un petit cheval.|1
 🐑|le mouton|mam|ferme|herbe|md|blanc|bêê|Avec ma laine, on fait des pulls.|Je vis en troupeau avec mes amis.|1
 🐐|la chèvre|mam|ferme|herbe|md|blanc, marron ou noir|mêê|Avec mon lait, on fait du fromage.|J’ai une barbichette et des cornes.|1
 🦃|la dinde|ois|ferme|graines|md|marron et rouge|glou glou|J’ai une peau rouge qui pend sous mon bec.|On me mange souvent à Noël.|0
-🦆|le canard|ois|riviere|plantes|m|blanc, ou vert et marron|coin coin|J’ai des pattes palmées pour nager.|Je flotte sur l’eau comme un petit bateau.|1
-🐰|le lapin|mam|ferme|legumes|s|blanc, gris ou marron||Je saute partout et je creuse des terriers.|J’ai de très grandes oreilles.|1
+🦆|le canard|ois|riviere|tout|m|blanc, ou vert et marron|coin coin|J’ai des pattes palmées pour nager.|Je flotte sur l’eau comme un petit bateau.|1
+🐰|le lapin|mam|ferme|legumes|bras|blanc, gris ou marron||Je saute partout et je creuse des terriers.|J’ai de très grandes oreilles.|1
 🐹|le hamster|mam|maison|graines|s|doré||Je cours dans une roue, dans ma cage.|Je remplis mes joues de nourriture.|1
 🐭|la souris|mam|maison|graines|s|gris|couic couic|J’ai une longue queue toute fine.|Le chat adore me courir après.|1
-🐟|le poisson rouge|poi|aquarium|tout|s|orange||Je fais des bulles.|Je tourne en rond dans mon bocal.|1
+🐟|le poisson rouge|poi|aquarium|paillettes|s|orange||Je fais des bulles.|Je tourne en rond dans mon bocal.|1
 🦊|le renard|mam|foret|viande|md|roux||J’ai une grande queue toute touffue.|On dit que je suis très rusé.|1
 🐺|le loup|mam|foret|viande|md|gris|ahouuu|Je vis en meute avec ma famille.|Je hurle à la lune.|1
 🐻|l’ours brun|mam|foret|tout|xl|marron|grrr|Je dors tout l’hiver dans une grotte.|J’adore le miel.|1
 🦌|le cerf|mam|foret|herbe|xl|marron||Je cours très vite entre les arbres.|J’ai de grands bois sur la tête.|0
 🐗|le sanglier|mam|foret|tout|md|marron foncé|grouik|J’ai des défenses qui sortent de ma bouche.|Je suis le cousin sauvage du cochon.|0
-🐿️|l’écureuil|mam|foret|noix|s|roux||Je cache des noisettes pour l’hiver.|J’ai une grande queue en panache.|1
+🐿️|l’écureuil|mam|foret|noix|s|roux||Je saute d’arbre en arbre.|J’ai une grande queue en panache.|1
 🦔|le hérisson|mam|jardin|insectes|s|marron||Je me roule en boule quand j’ai peur.|Je suis couvert de piquants.|1
-🦉|le hibou|ois|foret|viande|m|marron|hou hou|Je dors le jour et je chasse la nuit.|J’ai de grands yeux ronds et je tourne beaucoup la tête.|1
+🦉|le hibou|ois|foret|souris|m|marron|hou hou|Je dors le jour et je chasse la nuit.|J’ai de grands yeux ronds et je tourne beaucoup la tête.|1
 🦇|la chauve-souris|mam|grotte|insectes|s|noir||Je vole la nuit, mais je ne suis pas un oiseau.|Je dors la tête en bas.|1
-🦅|l’aigle|ois|montagne|viande|md|marron||J’ai une vue perçante et des griffes puissantes.|Je vole très haut dans le ciel.|0
+🦅|l’aigle|ois|montagne|viande|ailes|marron||J’ai une vue perçante et des griffes puissantes.|Je vole très haut dans le ciel.|0
 🦫|le castor|mam|riviere|ecorce|md|marron||J’ai une queue plate et de grandes dents.|Je construis des barrages avec du bois.|0
-🦦|la loutre|mam|riviere|poisson|m|marron||Je joue beaucoup dans l’eau.|Je nage sur le dos.|0
+🦦|la loutre|mam|riviere|poisson|m|marron||J’ai une fourrure épaisse qui ne laisse pas passer l’eau.|Je nage très vite et je joue beaucoup dans l’eau.|0
 🐸|la grenouille|amp|riviere|insectes|s|vert|croâ croâ|Je saute très loin.|J’attrape les mouches avec ma langue.|1
 🐌|l’escargot|mol|jardin|plantes|xs|marron||Je suis très, très lent.|Je porte ma maison sur mon dos.|1
-🐞|la coccinelle|ins|jardin|insectes|xs|rouge avec des points noirs||Je porte bonheur.|J’ai des points noirs sur le dos.|1
+🐞|la coccinelle|ins|jardin|insectes|xs|rouge et noir||Je porte bonheur.|J’ai des points noirs sur le dos.|1
 🐝|l’abeille|ins|jardin|fleurs|xs|jaune et noir|bzzz|Je peux piquer.|Je fabrique du miel.|1
 🦋|le papillon|ins|jardin|fleurs|xs|de toutes les couleurs||J’ai de grandes ailes colorées.|Avant, j’étais une chenille.|1
 🐜|la fourmi|ins|jardin|tout|xs|noir||Je peux porter des choses plus lourdes que moi.|Je vis avec des milliers d’amies dans une fourmilière.|1
-🐛|la chenille|ins|jardin|feuilles|xs|vert||Je mange des feuilles toute la journée.|Plus tard, je deviendrai un papillon.|1
-🕷️|l’araignée|ara|maison|insectes|xs|noir||J’attrape les mouches dans un piège de fils.|Je tisse une toile.|1
+🐛|la chenille|ins|jardin|feuilles|xs|vert||Je suis toute longue et je rampe sur les feuilles.|Plus tard, je deviendrai un papillon.|1
+🕷️|l’araignée|ara|maison|insectes|xs|noir||Je descends du plafond au bout d’un fil.|Je tisse une toile.|1
 🪰|la mouche|ins|maison|tout|xs|noir|bzzz|Je sais marcher au plafond.|J’aime tourner autour de la nourriture.|1
-🦟|le moustique|ins|riviere|sang|xs|gris|bzzz|Je viens surtout la nuit, près des oreilles.|Je pique, et après ça gratte.|0
+🦟|le moustique|ins|riviere|sang|xs|gris|bzzzz|Je viens surtout la nuit, près des oreilles.|Je pique, et après ça gratte.|0
 🪱|le ver de terre|mol|jardin|terre|xs|rose||Je n’ai pas de pattes et je vis sous la terre.|Je sors quand il pleut.|1
 🦗|la sauterelle|ins|jardin|herbe|xs|vert|cri cri|J’ai de longues antennes.|Je saute très haut avec mes grandes pattes.|0
 🦎|le lézard|rep|jardin|insectes|s|vert ou gris||J’adore me chauffer au soleil sur les murs.|Si je perds ma queue, elle repousse.|1
-🐍|le serpent|rep|foret|viande|l|vert, marron ou jaune|sss|Je change de peau.|Je n’ai pas de pattes : je rampe.|1
+🐍|le serpent|rep|foret|viande|long|vert, marron ou jaune|sss|Je change de peau.|Je n’ai pas de pattes : je rampe.|1
 🐢|la tortue|rep|jardin|legumes|s|vert et marron||Je rentre ma tête quand j’ai peur.|J’ai une carapace sur le dos.|1
 🦁|le lion|mam|savane|viande|xl|jaune doré|roarr|On m’appelle le roi des animaux.|J’ai une grande crinière autour de la tête.|1
-🐯|le tigre|mam|jungle|viande|xl|orange avec des rayures noires|grrr|Je suis un très gros chat sauvage.|J’ai des rayures noires.|1
-🐘|l’éléphant|mam|savane|herbe|xxl|gris|pouuu|J’ai de grandes oreilles et des défenses.|J’ai une longue trompe.|1
-🦒|la girafe|mam|savane|feuilles|xxl|jaune avec des taches marron||Je mange les feuilles tout en haut des arbres.|J’ai un très, très long cou.|1
+🐯|le tigre|mam|jungle|viande|xl|orange et noir|grrr|Je suis un très gros chat sauvage.|J’ai des rayures noires.|1
+🐘|l’éléphant|mam|savane|herbe|xxl|gris|pouuuh|J’ai de grandes oreilles et des défenses.|J’ai une longue trompe.|1
+🦒|la girafe|mam|savane|feuilles|haut|jaune avec des taches marron||Ma langue est très, très longue.|J’ai un très, très long cou.|1
 🦓|le zèbre|mam|savane|herbe|xl|noir et blanc||Chaque zèbre a des rayures différentes.|Je ressemble à un cheval avec des rayures.|1
 🦛|l’hippopotame|mam|riviere|herbe|xxl|gris||J’ai une bouche énorme.|Je passe la journée dans l’eau, en Afrique.|1
 🦏|le rhinocéros|mam|savane|herbe|xxl|gris||Ma peau est très épaisse.|J’ai une ou deux cornes sur le nez.|1
-🐆|le guépard|mam|savane|viande|l|jaune avec des taches noires||J’ai des taches noires partout.|Je suis l’animal le plus rapide sur terre.|1
+🐆|le guépard|mam|savane|viande|l|jaune avec des taches noires||J’ai deux traits noirs sous les yeux, comme des larmes.|Je suis l’animal le plus rapide sur terre.|1
 🦍|le gorille|mam|jungle|feuilles|xl|noir||Je tape sur ma poitrine avec mes poings.|Je suis un très grand singe.|1
 🐵|le singe|mam|jungle|fruits|m|marron|hou hou ha ha|Je grimpe aux arbres avec mes mains et mes pieds.|J’adore les bananes.|1
 🐊|le crocodile|rep|riviere|viande|xl|vert||Dans l’eau, je ressemble à un tronc d’arbre qui flotte.|J’ai plein de dents pointues.|1
 🐪|le dromadaire|mam|desert|herbe|xl|beige||Je peux rester très longtemps sans boire.|J’ai une seule bosse sur le dos.|0
 🐫|le chameau|mam|desert|herbe|xl|marron||Je traverse le désert avec les gens sur mon dos.|J’ai deux bosses sur le dos.|0
-🦩|le flamant rose|ois|riviere|poisson|md|rose||Je suis rose grâce à ce que je mange.|Je dors debout sur une seule patte.|1
+🦩|le flamant rose|ois|riviere|crevettes|md|rose||Je suis rose grâce à ce que je mange.|Je dors debout sur une seule patte.|1
 🦜|le perroquet|ois|jungle|fruits|s|vert, rouge et bleu||J’ai des plumes très colorées.|Je peux répéter les mots que j’entends.|1
 🦚|le paon|ois|ville|graines|md|bleu et vert||Ma queue a des dessins qui ressemblent à des yeux.|Je fais la roue avec ma queue.|0
 🦥|le paresseux|mam|jungle|feuilles|m|gris||Je dors presque toute la journée, accroché aux branches.|Je suis très, très lent.|0
@@ -657,34 +657,34 @@ const ANIMALS=`🐶|le chien|mam|maison|tout|m|de toutes les couleurs|ouaf ouaf|
 🦨|la mouffette|mam|foret|tout|m|noir et blanc||J’ai une rayure blanche sur le dos.|Quand j’ai peur, je sens très, très mauvais.|0
 🦙|le lama|mam|montagne|herbe|xl|blanc ou marron||J’ai une laine très douce.|Je crache quand je suis fâché.|1
 🦬|le bison|mam|prairie|herbe|xxl|marron||J’ai une grosse bosse et beaucoup de poils.|Je ressemble à une énorme vache poilue.|0
-🐧|le pingouin|ois|banquise|poisson|m|noir et blanc||Je marche en me dandinant.|Je ne vole pas, mais je nage très bien.|1
+🐧|le pingouin|ois|banquise|poisson|md|noir et blanc||Je marche en me dandinant.|Je ne vole pas, mais je nage très bien.|1
 🐻‍❄️|l’ours polaire|mam|banquise|viande|xl|blanc||Je nage dans l’eau glacée.|Je suis tout blanc pour me cacher dans la neige.|1
 🦭|le phoque|mam|banquise|poisson|xl|gris||Je glisse sur la glace sur mon ventre.|J’ai des nageoires et des moustaches.|1
 🐬|le dauphin|mam|mer|poisson|xl|gris|clic clic|Je suis très intelligent et très joueur.|Je fais de grands sauts hors de l’eau.|1
-🐳|la baleine|mam|mer|poisson|xxl|bleu gris||Je souffle de l’eau par un trou sur ma tête.|Je suis le plus gros animal du monde.|1
+🐳|la baleine|mam|mer|petits|xxl|bleu gris||Je souffle de l’eau par un trou sur ma tête.|Je suis le plus gros animal du monde.|1
 🦈|le requin|poi|mer|viande|xl|gris||On voit mon aileron qui dépasse de l’eau.|J’ai beaucoup de dents très pointues.|1
-🐙|la pieuvre|mol|mer|poisson|m|rouge ou orange||Je crache de l’encre pour me cacher.|J’ai huit bras.|1
+🐙|la pieuvre|mol|mer|crabes|m|rouge ou orange||Je crache de l’encre pour me cacher.|J’ai huit bras.|1
 🦀|le crabe|cru|plage|tout|s|rouge||J’ai deux pinces.|Je marche de côté.|1
 🦞|le homard|cru|mer|tout|m|bleu foncé||Je deviens rouge quand on me fait cuire.|J’ai deux énormes pinces.|0
 🦐|la crevette|cru|mer|tout|xs|rose||J’ai de longues antennes.|Je nage en reculant.|0
-🐠|le poisson-clown|poi|mer|tout|s|orange et blanc||J’ai des bandes blanches.|Je vis caché dans une anémone de mer.|1
+🐠|le poisson-clown|poi|mer|petits|s|orange et blanc||J’ai des bandes blanches.|Je vis caché dans une anémone de mer.|1
 🐡|le poisson-globe|poi|mer|tout|s|jaune||J’ai des petites épines.|Quand j’ai peur, je me gonfle comme un ballon.|0
-🪼|la méduse|mol|mer|tout|m|transparent||Mon corps ressemble à un parapluie.|Je peux piquer avec mes longs filaments.|1
-⭐|l’étoile de mer||mer|tout|s|orange||Si je perds un bras, il repousse.|J’ai cinq bras.|1
+🪼|la méduse|mol|mer|petits|m|Je suis transparente.||Mon corps ressemble à un parapluie.|Je peux piquer avec mes longs filaments.|1
+⭐|l’étoile de mer||mer|coquillages|s|orange||Si je perds un bras, il repousse.|J’ai cinq bras.|1
 🦢|le cygne|ois|riviere|plantes|md|blanc||Quand je suis bébé, on m’appelle parfois le vilain petit canard.|J’ai un long cou très élégant.|0
 🕊️|la colombe|ois|ville|graines|s|blanc|rou rou|Je ressemble à un pigeon tout blanc.|Je suis le symbole de la paix.|0
 🦖|le T-rex|rep|prehistoire|viande|xxl|vert ou marron|grraaah|J’ai une énorme tête pleine de dents.|J’ai de tout petits bras.|1
 🦕|le diplodocus|rep|prehistoire|herbe|xxl|vert||Je suis un dinosaure qui mange des plantes.|J’ai un très, très long cou et une longue queue.|1
 🦣|le mammouth|mam|prehistoire|herbe|xxl|marron||J’ai de très longues défenses recourbées.|Je ressemble à un éléphant couvert de poils.|1`.trim().split('\n').map((l,i)=>{const[e,n,c,h,d,s,co,so,f1,f2,ez]=l.split('|');return{id:i,e,n,c,h,d,s,co,so,f1,f2,ez:ez==='1'}});
-const DV_CAT={mam:'Quand je suis bébé, je bois le lait de ma maman.',ois:'J’ai des plumes et un bec.',poi:'Je suis un poisson.',rep:'J’ai des écailles.',amp:'Je vis dans l’eau et sur la terre.',ins:'Je suis une petite bête à six pattes.',ara:'J’ai huit pattes.',mol:'Je suis tout mou.',cru:'J’ai une carapace dure.'};
+const DV_CAT={mam:'Quand je suis bébé, je bois le lait de ma maman.',ois:'J’ai des plumes et un bec.',poi:'Je suis un poisson.',rep:'J’ai des écailles.',amp:'Je vis dans l’eau et sur la terre.',ins:'Je suis une petite bête à six pattes.',ara:'J’ai huit pattes.',mol:'Mon corps est tout mou.',cru:'J’ai une carapace dure.'};
 const DV_HAB={maison:'Je vis à la maison.',ferme:'Je vis à la ferme.',aquarium:'Je vis dans un aquarium.',foret:'Je vis dans la forêt.',jardin:'Je vis dans le jardin.',riviere:'Je vis près de l’eau.',montagne:'Je vis dans la montagne.',grotte:'Je dors dans les grottes.',savane:'Je vis en Afrique, dans la savane.',jungle:'Je vis dans la jungle.',desert:'Je vis dans le désert.',australie:'Je vis en Australie, très loin.',banquise:'Je vis sur la glace, là où il fait très froid.',mer:'Je vis dans la mer.',plage:'Je vis à la plage.',prairie:'Je vis dans les grandes prairies.',ville:'Je vis dans les parcs.',prehistoire:'J’ai vécu il y a très, très longtemps.'};
-const DV_EAT={herbe:'Je mange de l’herbe.',viande:'Je mange d’autres animaux.',tout:'Je mange de tout.',graines:'Je mange des graines.',insectes:'Je mange des insectes.',poisson:'Je mange des poissons.',fruits:'Je mange des fruits.',feuilles:'Je mange des feuilles.',fleurs:'Je mange le sucre des fleurs.',bambou:'Je mange du bambou.',noix:'Je mange des noisettes.',legumes:'Je mange des carottes et de la salade.',ecorce:'Je mange du bois.',sang:'Je pique pour boire un peu de sang.',terre:'Je mange de la terre.',plantes:'Je mange des plantes.'};
-const DV_SIZE={xs:'Je suis minuscule.',s:'Je tiens dans tes mains.',m:'J’ai la taille d’un chat.',md:'J’ai la taille d’un gros chien.',l:'J’ai la taille d’un papa.',xl:'Je pèse plus lourd qu’un papa.',xxl:'Je suis énorme !'};
+const DV_EAT={herbe:'Je mange de l’herbe.',viande:'Je mange d’autres animaux.',tout:'Je mange de tout.',graines:'Je mange des graines.',insectes:'Je mange des insectes.',poisson:'Je mange des poissons.',fruits:'Je mange des fruits.',feuilles:'Je mange des feuilles.',fleurs:'Je mange le sucre des fleurs.',bambou:'Je mange du bambou.',noix:'Je mange des noisettes.',legumes:'Je mange des carottes et de la salade.',ecorce:'Je mange du bois.',sang:'Je bois un tout petit peu de sang.',terre:'Je mange de la terre.',plantes:'Je mange des plantes.',coquillages:'Je mange des coquillages.',croquettes:'Je mange des croquettes et de la viande.',crevettes:'Je mange des petites crevettes.',petits:'Je mange de tout petits animaux de la mer.',crabes:'Je mange des crabes et des coquillages.',paillettes:'Je mange des paillettes qu’on jette dans l’eau.',souris:'Je mange des souris.'};
+const DV_SIZE={var:'Je peux être tout petit ou très grand.',bras:'On peut me porter dans les bras.',haut:'Je suis plus grande qu’un autobus !',long:'Je peux être très, très long.',ailes:'Quand j’ouvre mes ailes, elles sont plus larges que tes bras.',xs:'Je suis minuscule.',s:'Je tiens dans tes mains.',m:'J’ai la taille d’un chat.',md:'J’ai la taille d’un gros chien.',l:'J’ai la taille d’un papa.',xl:'Je pèse plus lourd qu’un papa.',xxl:'Je suis énorme !'};
 const DV_THEMES=[['tous','Tous'],['ferme','Ferme & maison'],['nature','Forêt & jardin'],['monde','Animaux du monde'],['mer','Mer & banquise'],['petites','Petites bêtes']];
 const dvTheme=(a,t)=>t==='tous'||(t==='petites'?a.s==='xs':t==='ferme'?['ferme','maison','aquarium'].includes(a.h):t==='nature'?['foret','jardin','riviere','montagne','grotte','ville'].includes(a.h)&&a.s!=='xs':t==='monde'?['savane','jungle','desert','australie','prairie','prehistoire'].includes(a.h):['mer','plage','banquise'].includes(a.h));
 const bare=n=>n.replace(/^(le |la |l’)/,''),capF=t=>t.charAt(0).toUpperCase()+t.slice(1);
 function dvClues(a){const L=bare(a.n).normalize('NFD').replace(/[̀-ͯ]/g,'').charAt(0).toUpperCase();
-  return[['🐾',DV_CAT[a.c]],['🏠',DV_HAB[a.h]],['📏',DV_SIZE[a.s]],['🍽️',DV_EAT[a.d]],['🎨',a.co.startsWith('de ')?`Je peux être ${a.co}.`:`Ma couleur : ${a.co}.`],['💡',a.f2],['💡',a.f1],['🗣️',a.so?`Je fais « ${a.so} ».`:''],['🔤',`Mon nom commence par la lettre ${L}.`]].filter(c=>c[1])}
+  return[['🐾',DV_CAT[a.c]],['🏠',DV_HAB[a.h]],['📏',DV_SIZE[a.s]],['🍽️',DV_EAT[a.d]],['🎨',a.co.startsWith('Je ')?a.co:a.co.startsWith('de ')?`Je peux être ${a.co}.`:`Ma couleur : ${a.co}.`],['💡',a.f2],['💡',a.f1],['🗣️',a.so?`Je fais « ${a.so} ».`:''],['🔤',`Mon nom commence par la lettre ${L}.`]].filter(c=>c[1])}
 let dvDeck=null,dvKey='';
 V.devine=()=>{setTitle('Devine l’animal');const th=store.dvt||'tous',lv=store.dvl||'faciles';
   app.innerHTML=`<div class="dv-card"><div class="secret">🤔</div><h2 class="dv-title">Devine l’animal</h2><p>Un joueur tire un animal en secret, puis il donne les indices aux autres, un par un. Le premier qui trouve a gagné&nbsp;!</p></div>
@@ -709,7 +709,7 @@ function dvPlay(a){const cl=dvClues(a);let n=0;
   <div class="clue-big" id="cb"><div class="clue-ic" id="ci"></div><p id="ct"></p><button class="btn" id="re">${ICON.spk} Réécouter</button></div>
   <div class="dv-acts"><button class="btn next-big" id="nx"></button></div>
   <details class="past"><summary>Les indices déjà donnés</summary><ol class="clues" id="cl"></ol></details>
-  <div class="grown"><p>Pour le joueur qui fait deviner&nbsp;:</p><div class="dv-acts" id="gacts"><button class="btn" id="fd">Quelqu’un a trouvé</button><button class="btn" id="gu">Langue au chat</button></div></div>`;
+  <div class="grown"><p>Pour le joueur qui fait deviner&nbsp;:</p><div class="dv-acts" id="gacts"></div></div>`;
   const nx=$('#nx'),ol=$('#cl');
   const show=()=>{const[ic,t]=cl[n-1];$('#ci').textContent=ic;$('#ct').textContent=t;const cb=$('#cb');cb.classList.remove('pop');void cb.offsetWidth;cb.classList.add('pop');
     app.querySelectorAll('#cdots .dot').forEach((d,i)=>d.classList.toggle('on',i<n));
@@ -719,11 +719,9 @@ function dvPlay(a){const cl=dvClues(a);let n=0;
   $('#re').onclick=()=>say(cl[n-1][1]);
   const pk=$('#peek');pk.onclick=()=>{pk.textContent=`${a.e} ${capF(a.n)}`;setTimeout(()=>{if(pk.isConnected)pk.textContent='Revoir'},2000)};
   const gacts=$('#gacts');
-  const confirm=(q,yes,found)=>{gacts.innerHTML=`<span class="ask">${q}</span><button class="btn ${found?'go':''}" id="yes">${yes}</button><button class="btn" id="no">Non, on continue</button>`;
-    $('#yes').onclick=()=>dvReveal(a,n,found);$('#no').onclick=()=>{sfx.pop();base()}};
-  const base=()=>{gacts.innerHTML='<button class="btn" id="fd">Quelqu’un a trouvé</button><button class="btn" id="gu">Langue au chat</button>';
-    $('#fd').onclick=()=>confirm(`Quelqu’un a vraiment dit « ${a.n} »&nbsp;?`,'Oui, on montre&nbsp;!',true);
-    $('#gu').onclick=()=>confirm('On arrête et on montre l’animal&nbsp;?','Oui, on montre',false)};
+  const base=()=>{gacts.innerHTML='<button class="btn go" id="fd">🏆 Trouvé&nbsp;! Voir la solution</button><button class="btn" id="gu">🐱 Langue au chat</button>';
+    $('#fd').onclick=()=>dvReveal(a,n,true);
+    $('#gu').onclick=()=>{gacts.innerHTML='<span class="ask">On arrête et on montre l’animal&nbsp;?</span><button class="btn" id="yes">Oui, on montre</button><button class="btn" id="no">Non, on continue</button>';$('#yes').onclick=()=>dvReveal(a,n,false);$('#no').onclick=()=>{sfx.pop();base()}}};
   base();
 }
 function dvReveal(a,used,found){const st=found?(used<=3?3:used<=6?2:1):0;if(st)addStars(st);if(found){confetti();sfx.win()}else sfx.pop();
