@@ -112,6 +112,15 @@ main{max-width:1040px;margin:0 auto;padding:6px max(14px,env(safe-area-inset-lef
 .clues li{background:var(--card);border-radius:18px;padding:12px 14px 12px 58px;position:relative;font-size:19px;line-height:1.3;box-shadow:0 3px 0 var(--sh);cursor:pointer;animation:pop .35s;min-height:56px;display:flex;align-items:center}
 .clues li b{position:absolute;left:12px;top:50%;margin-top:-17px;width:34px;height:34px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-size:17px}
 .btn:disabled{opacity:.45}
+.clue-big{background:var(--card);border-radius:28px;padding:20px 18px;box-shadow:0 6px 0 var(--sh);text-align:center;max-width:560px;margin:0 auto 16px}
+.clue-big.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+.clue-ic{font-size:clamp(64px,18vw,92px);line-height:1.1}
+.clue-big p{font-size:clamp(24px,6.4vw,32px);font-weight:600;line-height:1.2;margin:8px 0 14px;text-wrap:balance}
+.next-big{font-size:26px;padding:18px 34px;background:var(--blue);color:#fff;border-radius:22px;width:min(100%,420px);justify-content:center}
+.past{max-width:560px;margin:18px auto 0}.past summary{cursor:pointer;font-weight:600;padding:10px 4px;min-height:44px}
+.grown{max-width:560px;margin:34px auto 0;padding-top:16px;border-top:2px dashed var(--sh);text-align:center}
+.grown p{margin:0 0 10px;font-size:15px;opacity:.8}.grown .btn{font-size:15px;min-height:46px}
+.ask{flex-basis:100%;font-weight:600}
 .grp{font-size:24px;margin:26px 0 12px;font-weight:600}.grp:first-of-type{margin-top:6px}
 .ei{display:flex;gap:4px;align-items:center;justify-content:center;line-height:1}
 .choice.em{font-size:46px;min-width:92px}
@@ -667,15 +676,15 @@ const ANIMALS=`🐶|le chien|mam|maison|tout|m|de toutes les couleurs|ouaf ouaf|
 🦖|le T-rex|rep|prehistoire|viande|xxl|vert ou marron|grraaah|J’ai une énorme tête pleine de dents.|J’ai de tout petits bras.|1
 🦕|le diplodocus|rep|prehistoire|herbe|xxl|vert||Je suis un dinosaure qui mange des plantes.|J’ai un très, très long cou et une longue queue.|1
 🦣|le mammouth|mam|prehistoire|herbe|xxl|marron||J’ai de très longues défenses recourbées.|Je ressemble à un éléphant couvert de poils.|1`.trim().split('\n').map((l,i)=>{const[e,n,c,h,d,s,co,so,f1,f2,ez]=l.split('|');return{id:i,e,n,c,h,d,s,co,so,f1,f2,ez:ez==='1'}});
-const DV_CAT={mam:'Je suis un mammifère : quand j’étais bébé, je buvais le lait de ma maman.',ois:'Je suis un oiseau : j’ai des plumes et un bec.',poi:'Je suis un poisson : je respire sous l’eau.',rep:'Je suis un reptile : j’ai des écailles.',amp:'Je suis un amphibien : je vis dans l’eau et sur la terre.',ins:'Je suis un insecte : j’ai six pattes.',ara:'J’ai huit pattes.',mol:'Je n’ai pas d’os : mon corps est tout mou.',cru:'J’ai une carapace dure, comme une armure.'};
-const DV_HAB={maison:'Je vis souvent à la maison, avec les gens.',ferme:'Je vis à la ferme.',aquarium:'Je vis souvent dans un aquarium, à la maison.',foret:'Je vis dans la forêt.',jardin:'On me trouve dans les jardins et dans les prés.',riviere:'Je vis près de l’eau : rivières, lacs ou étangs.',montagne:'Je vis dans les montagnes.',grotte:'Je dors dans des grottes ou des greniers.',savane:'Je vis dans la savane, en Afrique.',jungle:'Je vis dans la jungle, là où il fait chaud.',desert:'Je vis dans le désert, là où il fait très chaud.',australie:'Je vis en Australie, très loin d’ici.',banquise:'Je vis là où il fait très froid, sur la glace.',mer:'Je vis dans la mer.',plage:'Je vis au bord de la mer, sur la plage et dans les rochers.',prairie:'Je vis dans les grandes prairies d’Amérique.',ville:'On me voit souvent dans les parcs.',prehistoire:'J’ai vécu il y a très, très longtemps, bien avant les humains.'};
-const DV_EAT={herbe:'Je mange de l’herbe et des plantes.',viande:'Je mange de la viande : je chasse d’autres animaux.',tout:'Je mange un peu de tout.',graines:'Je mange des graines.',insectes:'Je mange des insectes.',poisson:'Je mange des poissons.',fruits:'J’adore les fruits.',feuilles:'Je mange des feuilles.',fleurs:'Je bois le nectar des fleurs.',bambou:'Je mange du bambou, beaucoup de bambou.',noix:'Je mange des noisettes et des glands.',legumes:'J’adore les carottes et la salade.',ecorce:'Je ronge le bois et l’écorce des arbres.',sang:'Je bois un tout petit peu de sang.',terre:'Je mange de la terre et des feuilles mortes.',plantes:'Je mange des plantes.'};
-const DV_SIZE={xs:'Je suis minuscule : je peux tenir sur ton doigt.',s:'Je tiens dans tes deux mains.',m:'J’ai à peu près la taille d’un chat.',md:'J’ai à peu près la taille d’un gros chien.',l:'J’ai à peu près la taille d’une grande personne.',xl:'Je pèse bien plus lourd qu’une grande personne.',xxl:'Je suis énorme : je pèse plus qu’une voiture !'};
+const DV_CAT={mam:'Quand je suis bébé, je bois le lait de ma maman.',ois:'J’ai des plumes et un bec.',poi:'Je suis un poisson.',rep:'J’ai des écailles.',amp:'Je vis dans l’eau et sur la terre.',ins:'Je suis une petite bête à six pattes.',ara:'J’ai huit pattes.',mol:'Je suis tout mou.',cru:'J’ai une carapace dure.'};
+const DV_HAB={maison:'Je vis à la maison.',ferme:'Je vis à la ferme.',aquarium:'Je vis dans un aquarium.',foret:'Je vis dans la forêt.',jardin:'Je vis dans le jardin.',riviere:'Je vis près de l’eau.',montagne:'Je vis dans la montagne.',grotte:'Je dors dans les grottes.',savane:'Je vis en Afrique, dans la savane.',jungle:'Je vis dans la jungle.',desert:'Je vis dans le désert.',australie:'Je vis en Australie, très loin.',banquise:'Je vis sur la glace, là où il fait très froid.',mer:'Je vis dans la mer.',plage:'Je vis à la plage.',prairie:'Je vis dans les grandes prairies.',ville:'Je vis dans les parcs.',prehistoire:'J’ai vécu il y a très, très longtemps.'};
+const DV_EAT={herbe:'Je mange de l’herbe.',viande:'Je mange d’autres animaux.',tout:'Je mange de tout.',graines:'Je mange des graines.',insectes:'Je mange des insectes.',poisson:'Je mange des poissons.',fruits:'Je mange des fruits.',feuilles:'Je mange des feuilles.',fleurs:'Je mange le sucre des fleurs.',bambou:'Je mange du bambou.',noix:'Je mange des noisettes.',legumes:'Je mange des carottes et de la salade.',ecorce:'Je mange du bois.',sang:'Je pique pour boire un peu de sang.',terre:'Je mange de la terre.',plantes:'Je mange des plantes.'};
+const DV_SIZE={xs:'Je suis minuscule.',s:'Je tiens dans tes mains.',m:'J’ai la taille d’un chat.',md:'J’ai la taille d’un gros chien.',l:'J’ai la taille d’un papa.',xl:'Je pèse plus lourd qu’un papa.',xxl:'Je suis énorme !'};
 const DV_THEMES=[['tous','Tous'],['ferme','Ferme & maison'],['nature','Forêt & jardin'],['monde','Animaux du monde'],['mer','Mer & banquise'],['petites','Petites bêtes']];
 const dvTheme=(a,t)=>t==='tous'||(t==='petites'?a.s==='xs':t==='ferme'?['ferme','maison','aquarium'].includes(a.h):t==='nature'?['foret','jardin','riviere','montagne','grotte','ville'].includes(a.h)&&a.s!=='xs':t==='monde'?['savane','jungle','desert','australie','prairie','prehistoire'].includes(a.h):['mer','plage','banquise'].includes(a.h));
 const bare=n=>n.replace(/^(le |la |l’)/,''),capF=t=>t.charAt(0).toUpperCase()+t.slice(1);
 function dvClues(a){const L=bare(a.n).normalize('NFD').replace(/[̀-ͯ]/g,'').charAt(0).toUpperCase();
-  return[DV_CAT[a.c],DV_HAB[a.h],DV_SIZE[a.s],DV_EAT[a.d],a.co.startsWith('de ')?`Je peux être ${a.co}.`:`Ma couleur : ${a.co}.`,a.f2,a.f1,a.so?`Je fais « ${a.so} ».`:'',`Mon nom commence par la lettre ${L}.`].filter(Boolean)}
+  return[['🐾',DV_CAT[a.c]],['🏠',DV_HAB[a.h]],['📏',DV_SIZE[a.s]],['🍽️',DV_EAT[a.d]],['🎨',a.co.startsWith('de ')?`Je peux être ${a.co}.`:`Ma couleur : ${a.co}.`],['💡',a.f2],['💡',a.f1],['🗣️',a.so?`Je fais « ${a.so} ».`:''],['🔤',`Mon nom commence par la lettre ${L}.`]].filter(c=>c[1])}
 let dvDeck=null,dvKey='';
 V.devine=()=>{setTitle('Devine l’animal');const th=store.dvt||'tous',lv=store.dvl||'faciles';
   app.innerHTML=`<div class="dv-card"><div class="secret">🤔</div><h2 class="dv-title">Devine l’animal</h2><p>Un joueur tire un animal en secret, puis il donne les indices aux autres, un par un. Le premier qui trouve a gagné&nbsp;!</p></div>
@@ -695,14 +704,27 @@ function dvSecret(a){
     $('#okk').onclick=()=>{sfx.pop();dvPlay(a)};$('#oth').onclick=()=>{sfx.pop();dvSecret(dvDeck())}};
 }
 function dvPlay(a){const cl=dvClues(a);let n=0;
-  app.innerHTML=`<div class="hidden-card"><span>Animal secret</span><button class="btn" id="peek">Revoir</button></div><p class="hint">Touche un indice pour l’entendre encore.</p><ol class="clues" id="cl"></ol>
-  <div class="dv-acts"><button class="btn big" id="nx"></button><button class="btn go big" id="fd">Quelqu’un a trouvé&nbsp;!</button><button class="btn" id="gu">On donne sa langue au chat</button></div>`;
-  const ol=$('#cl'),nx=$('#nx');
-  const add=()=>{const t=cl[n++];const li=document.createElement('li');li.innerHTML=`<b>${n}</b>`;li.append(t);li.onclick=()=>say(t);ol.append(li);say(t);
-    nx.textContent=n<cl.length?`Indice suivant (${n}/${cl.length})`:'Plus d’indice';nx.disabled=n>=cl.length;li.scrollIntoView({block:'nearest',behavior:'smooth'})};
-  add();nx.onclick=()=>{sfx.pop();add()};
+  app.innerHTML=`<div class="hidden-card"><span>🤫 Animal secret</span><button class="btn" id="peek">Revoir</button></div>
+  <div class="dots" id="cdots">${'<i class="dot"></i>'.repeat(cl.length)}</div>
+  <div class="clue-big" id="cb"><div class="clue-ic" id="ci"></div><p id="ct"></p><button class="btn" id="re">${ICON.spk} Réécouter</button></div>
+  <div class="dv-acts"><button class="btn next-big" id="nx"></button></div>
+  <details class="past"><summary>Les indices déjà donnés</summary><ol class="clues" id="cl"></ol></details>
+  <div class="grown"><p>Pour le joueur qui fait deviner&nbsp;:</p><div class="dv-acts" id="gacts"><button class="btn" id="fd">Quelqu’un a trouvé</button><button class="btn" id="gu">Langue au chat</button></div></div>`;
+  const nx=$('#nx'),ol=$('#cl');
+  const show=()=>{const[ic,t]=cl[n-1];$('#ci').textContent=ic;$('#ct').textContent=t;const cb=$('#cb');cb.classList.remove('pop');void cb.offsetWidth;cb.classList.add('pop');
+    app.querySelectorAll('#cdots .dot').forEach((d,i)=>d.classList.toggle('on',i<n));
+    ol.innerHTML=cl.slice(0,n).map(([i2,t2],k)=>`<li><b>${k+1}</b>${i2} ${t2}</li>`).join('');ol.querySelectorAll('li').forEach((li,k)=>li.onclick=()=>say(cl[k][1]));
+    nx.innerHTML=n<cl.length?'Indice suivant ➜':'Plus d’indice';nx.disabled=n>=cl.length;say(t)};
+  n=1;show();nx.onclick=()=>{if(n>=cl.length)return;sfx.pop();n++;show()};
+  $('#re').onclick=()=>say(cl[n-1][1]);
   const pk=$('#peek');pk.onclick=()=>{pk.textContent=`${a.e} ${capF(a.n)}`;setTimeout(()=>{if(pk.isConnected)pk.textContent='Revoir'},2000)};
-  $('#fd').onclick=()=>dvReveal(a,n,true);$('#gu').onclick=()=>dvReveal(a,n,false);
+  const gacts=$('#gacts');
+  const confirm=(q,yes,found)=>{gacts.innerHTML=`<span class="ask">${q}</span><button class="btn ${found?'go':''}" id="yes">${yes}</button><button class="btn" id="no">Non, on continue</button>`;
+    $('#yes').onclick=()=>dvReveal(a,n,found);$('#no').onclick=()=>{sfx.pop();base()}};
+  const base=()=>{gacts.innerHTML='<button class="btn" id="fd">Quelqu’un a trouvé</button><button class="btn" id="gu">Langue au chat</button>';
+    $('#fd').onclick=()=>confirm(`Quelqu’un a vraiment dit « ${a.n} »&nbsp;?`,'Oui, on montre&nbsp;!',true);
+    $('#gu').onclick=()=>confirm('On arrête et on montre l’animal&nbsp;?','Oui, on montre',false)};
+  base();
 }
 function dvReveal(a,used,found){const st=found?(used<=3?3:used<=6?2:1):0;if(st)addStars(st);if(found){confetti();sfx.win()}else sfx.pop();
   app.innerHTML=`<div class="dv-card"><div class="secret pop">${a.e}</div><h2 class="dv-name">${found?'Bravo ! ':''}C’était ${a.n}&nbsp;!</h2><p>${found?`Trouvé avec ${used} indice${used>1?'s':''}${st?` : +${st} étoile${st>1?'s':''}`:''}.`:'Ce n’est pas grave, on rejoue&nbsp;!'}</p><div class="dv-acts"><button class="btn go big" id="again">Nouvel animal</button><button class="btn" id="menu">Changer les animaux</button></div></div>`;
